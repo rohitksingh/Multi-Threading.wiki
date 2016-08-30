@@ -48,8 +48,61 @@ YourClass implements Runnable{
 	
 }
 ```   
+### Using join() method     
+join() method waits for a thread to die.Its like you are a Hunter(thread) and you are out for hunting when you finish your job and JOIN the family back they do some work.     
+eg.
+```  
+    System.out.println("Start");
+    
+       Thread t1=new Thread(new Yourclass);
+       t1.start();
+       t1.join();    /////wait until t1 finishes its job
+	
+    System.out.println("End");
+```  
+### Threads and shareable entites      
+It is possible for multiple threads to access same entity,for eg multiple connectionThreads sharing a single messageQueue. Since the threads run concurrently there may be a chance of overriding one's data by another which may be a messed up situation.     
+So we need some way to ensure that shareable entity is accesses only by one thread at a time.(CONCURRANCY).
+### Synchronized block    
+synchronized() block is a way to ensure concurrent access of shareable entity.   
+**First,a small analogy**     
+Suppose There are **two person P1,P2** (threads) a **Washbasin** (sharable entity) inside a washroom and there is **door** (lock).    
+Now we want one person to use washbasin at a time.     
+Approach is to lock the door by P1,when the door is locked P2 waits until p1 completes his work     
+P1 unlocks the door     
+then only p1 can use washbasin.   
+syntax.
+```
+synchronized(this)
+		{
+		SHARED_ENTITY.....
+		}
+```
+"this" provided the intrinsic lock associated with the class (Java developer designed Object class in such a way that each object can work as monitor).     
+Above approach works fine when there is only one shared entity and multiple threads (1:N).   
+### N shareable entities-M threads     
+Now think of a situation when there are two washbasin inside a washroom and only one door.
+If we are using the previous approach, only p1 can use one washbasin at a time while p2 will wait outside. It is wastage of resource as no one is using B2 (washbasin).        
+A wiser approach would be to create a smaller rooms inside washroom and provide them one door per washbasin.
+In this way P1 can access B1 and P2 can access B2 and vice-versa.     
+Syntax.     
+```
+washbasin1
+washbasin2
 
+object lock1=new Object();
+Object lock2=new Object();
 
-  
+synchronized(lock1)
+{
+     washbasin1
+}
 
+synchronized(lock2)
+{
+	washbasin2
+}
+```
+
+ 
 
