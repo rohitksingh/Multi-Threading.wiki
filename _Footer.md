@@ -1,4 +1,3 @@
----
 ## About author
 <p align="center">This Repository is developed and maintained by </p>
 <p align="center">
